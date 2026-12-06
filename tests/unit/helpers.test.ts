@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dueAtFor, timeLeftLabel } from "@/lib/format";
 import { quickOutcome, quickTitle, severityForChips } from "@/lib/quick";
+import { parseFrom } from "@/lib/sender";
 import { reportCsv, reportText, type MonthlyReport } from "@/lib/report";
 
 describe("deadline preview (mirrors the database)", () => {
@@ -55,5 +56,12 @@ describe("monthly report export", () => {
     expect(text.split("\n")[0]).toBe("*Pit Board: December 2026*");
     expect(text).toContain("Closed within deadline: 83%");
     expect(text).toContain("*We Couldn't*\n✖ Personal ACs — Wiring load");
+  });
+});
+
+describe("email sender parsing", () => {
+  it("splits name and address", () => {
+    expect(parseFrom("Pit Board <imf@example.com>")).toEqual({ name: "Pit Board", email: "imf@example.com" });
+    expect(parseFrom("imf@example.com")).toEqual({ email: "imf@example.com" });
   });
 });

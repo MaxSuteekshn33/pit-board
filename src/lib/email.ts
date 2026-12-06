@@ -1,6 +1,7 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { appBaseUrl } from "@/lib/env";
+import { parseFrom } from "@/lib/sender";
 
 type Outgoing = { id: number; kind: string; title: string; body: string | null; link: string | null; profiles: { email: string; full_name: string | null } | null };
 
@@ -34,6 +35,20 @@ ${n.body ? `<p style="font-size:16px;line-height:1.5">${esc(n.body)}</p>` : ""}
 }
 
 async function send(to: string, subject: string, html: string, text: string) {
+  const from = process.env.EMAIL_FROM ?? "Pit Board <pitboard@example.com>";
+
+  // Brevo: free plan sends from a single verified address, no domain needed.
+  const brevo = process.env.BREVO_API_KEY;
+  if (brevo) {
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": brevo, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ sender: parseFrom(from), to: [{ email: to }], subject, htmlContent: html, textContent: text }),
+    });
+    if (!res.ok) console.error("[email] brevo send failed", res.status, await res.text());
+    return res.ok;
+  }
+
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.info(`[email:dev] to=${to} subject=${subject}`);
