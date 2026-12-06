@@ -6,6 +6,38 @@ Pit Board is the IMF (student council) service standard for IIFT Kolkata. It is 
 
 Built with Next.js 15 (App Router, TypeScript), Tailwind CSS 4, shadcn/ui-style components, and Supabase (Postgres, Auth, Storage, Row Level Security, pg_cron).
 
+**Live:** https://pit-board-nine.vercel.app · Public scoreboard (no sign-in): https://pit-board-nine.vercel.app/scoreboard
+
+Sign-in is limited to `@iift.edu` email addresses. The screenshots below show the seeded demo data.
+
+## Screenshots
+
+**Public scoreboard.** Aggregates only, no names. Anyone can open it.
+
+![Public scoreboard](docs/screenshots/scoreboard.png)
+
+| Sign in with a college email | Raise an issue (phone) |
+|---|---|
+| ![Sign-in page](docs/screenshots/login.png) | ![Raise an issue form on a phone](docs/screenshots/raise-issue-mobile.png) |
+
+| Student home | All issues |
+|---|---|
+| ![Student home](docs/screenshots/home.png) | ![All issues list](docs/screenshots/issues.png) |
+
+**An issue's full history.** Every issue has an owner, a deadline and a timeline. It closes only when the student confirms the fix.
+
+| Closed after a reopen | Escalated when overdue |
+|---|---|
+| ![Closed issue with timeline](docs/screenshots/issue-detail.png) | ![Escalated issue](docs/screenshots/issue-escalated.png) |
+
+**Owner queue.** Sorted by time left, overdue items first.
+
+![Owner queue](docs/screenshots/owner-queue.png)
+
+| Ideas lane | Campus Fund ballot |
+|---|---|
+| ![Ideas lane](docs/screenshots/ideas.png) | ![Campus Fund round](docs/screenshots/fund-round.png) |
+
 ---
 
 ## Contents
