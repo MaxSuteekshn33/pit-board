@@ -13,8 +13,8 @@ const adminEmail = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
 const domain = (process.env.ALLOWED_EMAIL_DOMAINS ?? "iift.edu").split(",")[0].trim().toLowerCase();
 const withDemo = !process.argv.includes("--no-demo");
 
-if (!url || !key || !adminEmail) {
-  console.error("Set NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and SEED_ADMIN_EMAIL first.");
+if (!url || !key || (!adminEmail && withDemo)) {
+  console.error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (and SEED_ADMIN_EMAIL for demo data) first.");
   process.exit(1);
 }
 const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -83,6 +83,10 @@ async function main() {
   console.log("Locations…");
   must(await db.from("locations").upsert(LOCATIONS, { onConflict: "code" }), "locations");
 
+  if (!adminEmail) {
+    console.log("No SEED_ADMIN_EMAIL: skipped the superadmin. Sign in once, then run: npm run seed:prod with SEED_ADMIN_EMAIL set.");
+    return;
+  }
   console.log(`Superadmin ${adminEmail}…`);
   const admin = await ensureUser(adminEmail, { full_name: "GenSec (setup)", role: "superadmin", batch: "2025-27", hostel: "C wing" });
 
