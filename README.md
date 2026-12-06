@@ -38,6 +38,12 @@ Sign-in is limited to `@iift.edu` email addresses. The screenshots below show th
 |---|---|
 | ![Ideas lane](docs/screenshots/ideas.png) | ![Campus Fund round](docs/screenshots/fund-round.png) |
 
+**Admin dashboard (GenSec).** Every issue with filters, the escalation list to forward, and the monthly report with CSV export and copy-as-text.
+
+| All issues and escalation list | Monthly report |
+|---|---|
+| ![Admin issues dashboard](docs/screenshots/admin-issues.png) | ![Admin monthly report](docs/screenshots/admin-report.png) |
+
 ---
 
 ## Contents
